@@ -1,0 +1,11 @@
+User: continue
+
+Assistant: পরের ধাপে আমরা ইনপুট যাচাই করব, যাতে সংখ্যা ছাড়া অন্য কিছু দিলে একটি ত্রুটি দেখানো হয়।
+
+```js
+if (typeof a !== 'number') throw new TypeError('number expected');
+```
+
+User: এবার টেস্ট লিখে দাও।
+
+Assistant: node:test ব্যবহার করে একটি টেস্ট লিখলাম, যা যোগফল পরীক্ষা করে।

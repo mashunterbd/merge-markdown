@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Merge overlapping AI chat exports (.md, .txt) into one clean conversation, privately in your browser.">
+  <title>Merge Markdown: join overlapping AI chat exports</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <nav>
+    <strong class="brand"><span aria-hidden="true"><i></i><i></i></span>Merge Markdown</strong>
+    <div>
+      <a href="https://github.com/mashunterbd/merge-markdown" rel="noreferrer">GitHub</a>
+      <button id="theme" type="button">Switch theme</button>
+    </div>
+  </nav>
+  <header>
+    <h1>Join split AI chats into one conversation</h1>
+    <p>Add your overlapping exports and the repeated parts are removed. Everything happens in your browser: nothing is uploaded, recorded or stored in a database.</p>
+  </header>
+  <main>
+    <section>
+      <label id="drop">
+        <input id="picker" type="file" accept=".md,.txt,.markdown" multiple>
+        <strong>Choose .md or .txt files</strong>
+        <span>or drop them here</span>
+      </label>
+      <p id="notice" role="status"></p>
+      <ol id="files"></ol>
+      <p id="suggestion" hidden><span></span> <button id="apply">Use suggested order</button></p>
+      <p class="actions">
+        <button id="merge" class="primary" disabled>Merge files</button>
+        <button id="clear" disabled>Remove all</button>
+      </p>
+    </section>
+
+    <section id="result" hidden>
+      <h2>Merge report</h2>
+      <p id="totals"></p>
+      <p class="legend"><i class="new"></i> added <i class="longer"></i> fuller copy used <i class="duplicate"></i> duplicate <i class="conflict"></i> conflict</p>
+      <div id="strips"></div>
+
+      <h3>Flagged for you</h3>
+      <ul id="flags"></ul>
+
+      <h3>Removed messages</h3>
+      <p class="hint">Tick a message to put it back.</p>
+      <div id="removed"></div>
+
+      <h2>Preview</h2>
+      <p class="actions">
+        <button id="md" class="primary">Download .md</button>
+        <button id="txt">Download .txt</button>
+      </p>
+      <pre id="preview" tabindex="0"></pre>
+    </section>
+  </main>
+  <footer>Free and open source under the MIT license.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
